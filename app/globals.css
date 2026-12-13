@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* Необов'язковий фірмовий шрифт для друкованих бланків.
+   Файли дилер кладе в public/brand/fonts/ (див. public/brand/README.md).
+   Якщо файлу немає, браузер переходить до наступного джерела в src,
+   тобто до системного Arial, тож застосунок не ламається. */
+@font-face {
+  font-family: "NouvelR";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src:
+    url("/brand/fonts/NouvelR-Regular.ttf") format("truetype"),
+    local("Arial"),
+    local("Liberation Sans"),
+    local("Helvetica");
+}
+@font-face {
+  font-family: "NouvelR";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src:
+    url("/brand/fonts/NouvelR-Bold.ttf") format("truetype"),
+    local("Arial Bold"),
+    local("Arial"),
+    local("Liberation Sans Bold"),
+    local("Helvetica Bold");
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Приховуємо стрілочки для input type="number" */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
