@@ -55,8 +55,7 @@ Project Settings, API Keys.
 | `0005_grants.sql` | явні `GRANT` для Data API (Supabase з 30.10.2026 не видає їх автоматично) | так |
 | `0006_setup_telegram_alerts.sql` | сповіщення в Telegram | ні, див. [docs/TELEGRAM.md](docs/TELEGRAM.md) |
 
-(Нумерація не збігається з порядком: `0004` опціональна, тому її виконують після `0006`, коли
-налаштований бот.) Те саме можна зробити через [Supabase CLI](https://supabase.com/docs/guides/cli):
+Те саме можна зробити через [Supabase CLI](https://supabase.com/docs/guides/cli):
 `supabase link` і `supabase db push`.
 
 Довідники `car_models` і `allowed_powertrains` (моделі та допустимі для них двигуни) редагуйте в
