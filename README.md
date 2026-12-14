@@ -58,6 +58,8 @@ Project Settings, API Keys.
 Те саме можна зробити через [Supabase CLI](https://supabase.com/docs/guides/cli):
 `supabase link` і `supabase db push`.
 
+!!! Увага: supabase db push застосує й 0006_setup_telegram_alerts.sql. Перед цим збережіть токен і ID чату у Vault (docs/TELEGRAM.md), інакше заплановані задачі падатимуть. Без бота виконуйте міграції 0001–0005 у SQL Editor.
+
 Довідники `car_models` і `allowed_powertrains` (моделі та допустимі для них двигуни) редагуйте в
 `0003_reference_data.sql` до виконання або пізніше в Table Editor.
 
